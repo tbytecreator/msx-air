@@ -9,6 +9,7 @@ Esta pasta contem a documentacao do projeto MSX Air.
 - `MANUAL-USO.md`: manual de uso do MSX Air e importacao de arquivos.
 - `ARQUITETURA.md`: visao de estrutura dos diretorios e scripts.
 - `DOCKER.md`: como construir e testar a base em container Docker.
+- `UNAPI-WIFI.md`: Internet WiFi via protocolo UNAPI (Oduvaldo/Konamiman).
 - `SECURITY-SCAN.md`: resultado da varredura de segurança do projeto (senhas, credenciais, tokens).
 
 ## Escopo atual
@@ -22,6 +23,7 @@ Esta base cobre:
 - Instalacao opcional da extensao GNOME "No Overview at startup" (melhora UX)
 - Verificacao automatizada de dependencias do host (SDL2, ALSA, OpenGL)
 - Setup unificado via `msxair-setup.sh` que executa todos os passos em ordem
+- Configuracao de Internet WiFi via UNAPI (Oduvaldo/Konamiman) com `setup-unapi.sh`
 
 **Disco rigido virtual (Sunrise IDE + Nextor):**
 
@@ -32,13 +34,23 @@ Esta base cobre:
 - Criacao automatica no primeiro lancamento se extensao `nextor-ide` ativa
 - Script Python independente (`create-nextor-hdd.py`) — nao depende do openMSX
 - AUTOEXEC.BAT exibe versao do Nextor via NSYSVER ao iniciar
+- **Novo**: Ferramentas UNAPI (HGET, TCPIP, WAITWIFI, etc.) instaladas automaticamente
+
+**Internet WiFi (UNAPI):**
+
+- TCP/IP UNAPI via extensao `smxwifi` do openMSX
+- BIOS ESPUNAPI_IO (Oduvaldo Pavan) em ROM
+- 12+ ferramentas de rede: HGET (HTTP), TCPIP, TELNET, SNTP, SSH, HUB, HUBG, etc.
+- Navegador File-Hunter 1.0.2 (Natalia PC)
+- AUTOEXEC.BAT aguarda WiFi na inicializacao via WAITWIFI
+- Gestao automatica: scripts `setup-unapi.sh` e `check-unapi-install.sh`
 
 **Execucao:**
 
 - Inicializacao do emulador em maquina Turbo-R (Panasonic FS-A1GT)
 - Inicializacao automatica em **tela cheia**
 - Inicializacao sem janelas e indicadores persistentes do openMSX: o launcher atualiza o estado de visibilidade em `imgui.ini`. Eles podem ser reabertos pelo menu durante o uso; avisos e erros continuam aparecendo
-- Carregamento de extensoes (SD mapper, FM, SCC, V9990)
+- Carregamento de extensoes (SD mapper, FM, SCC, V9990, smxwifi)
 - Disco rigido IDE montado automaticamente via `-hda`
 - Diretorio configuravel para ROM/DSK
 - Suporte a autostart de ROM ou disco

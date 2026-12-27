@@ -100,7 +100,28 @@ Edite `src/msxair.conf`:
 - `AUTOSTART_ROM` / `AUTOSTART_DSK` — opcional, midia carregada ao iniciar
 - `WIFI_PRE_START_CMD` — opcional, comando de preparacao de rede
 
-#### 6) Criar imagem de disco rigido (Sunrise IDE + Nextor)
+#### 5b) Configurar Internet WiFi UNAPI (opcional)
+
+Para adicionar suporte a Internet WiFi via protocolo UNAPI:
+
+```bash
+# Verificar instalacao
+./src/check-unapi-install.sh
+
+# Ativar UNAPI WiFi (copia ROM, adiciona ferramentas ao HDD)
+./src/setup-unapi.sh enable
+
+# Ver informacoes e referencias
+./src/setup-unapi.sh info
+```
+
+Apos ativar:
+- A extensao `smxwifi` sera adicionada a `msxair.conf`
+- ROM UNAPI sera copiada para `~/.openMSX/share/systemroms/`
+- Ferramentas de rede (HGET, TCPIP, TELNET, etc.) ficarao em `A:\UNAPI\`
+- `AUTOEXEC.BAT` aguardara conexao WiFi na inicializacao
+
+Para mais detalhes, veja [UNAPI-WIFI.md](UNAPI-WIFI.md).
 
 A imagem HDD e criada automaticamente na primeira execucao do `launch-msxair.sh` se a extensao `ide` estiver ativa. Antes de criar a imagem, o launcher tenta baixar os arquivos Nextor mais recentes (requer internet). Para criar manualmente:
 

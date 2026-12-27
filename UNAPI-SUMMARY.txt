@@ -1,0 +1,172 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                 MSX Air - UNAPI WiFi Implementation                        ║
+║                      Internet Wireless para MSX                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✓ IMPLEMENTAÇÃO CONCLUÍDA EM: 27 de dezembro de 2026
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 COMPONENTES INSTALADOS
+
+1. ROM BIOS UNAPI (ESPUNAPI_IO.rom)
+   • Localização: src/systemroms/extensions/ESPUNAPI_IO.rom
+   • Autor: Oduvaldo Pavan
+   • SHA256: 233ef8d636ae8e34038fc281972cd15b194c6affdca453d82339c2e125b73332
+   • Status: ✓ Instalada no usuário
+
+2. Extensão openMSX (smxwifi)
+   • Configuração: src/msxair.conf
+   • Emula: SM-X WiFi com ESP32 virtual
+   • Status: ✓ Ativa
+
+3. 12 Ferramentas UNAPI no HDD
+   • HGET.COM - Cliente HTTP (download de arquivos)
+   • TCPIP.COM - Utilitário TCP/IP (Konamiman)
+   • WAITWIFI.COM - Aguarda WiFi na inicialização
+   • TELNET.COM - Cliente Telnet
+   • SNTP.COM - Sincronização de hora via NTP
+   • HUB.COM - Gerenciador UNAPI
+   • HUBG.COM - HUB com interface gráfica
+   • INSTAGR8.COM - Utilitário Instagram
+   • SSH.COM - Cliente SSH
+   • CHKSSH.COM - Verificador SSH
+   • TFTP.COM - Cliente TFTP
+   • TELNETF.COM - Telnet para hardware BadCat
+   
+   Localização: src/hdd-software/UNAPI/*.COM
+   Status: ✓ 12 ferramentas validadas
+
+4. Navegador File-Hunter
+   • Versão: 1.0.2 (Natalia PC)
+   • Localização: src/hdd-software/FILEHUNT/
+   • Status: ✓ Disponível
+
+5. Documentação Completa
+   • Localização: src/hdd-software/UNAPI/DOCS/ (12 arquivos)
+   • Status: ✓ Presente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🛠️  SCRIPTS CRIADOS
+
+1. setup-unapi.sh (5.5K)
+   • Valida ROM UNAPI
+   • Copia ROM para usuário
+   • Ativa/desativa smxwifi em msxair.conf
+   • Exibe informações
+
+   Uso:
+   $ ./src/setup-unapi.sh enable    # Ativar
+   $ ./src/setup-unapi.sh disable   # Desativar
+   $ ./src/setup-unapi.sh info      # Informações
+   $ ./src/setup-unapi.sh --help    # Ajuda
+
+2. check-unapi-install.sh (4.2K)
+   • Valida ROM no repositório
+   • Valida ROM no usuário
+   • Verifica 12 ferramentas
+   • Verifica configuração smxwifi
+   • Retorna código 0 se tudo OK
+
+   Uso:
+   $ ./src/check-unapi-install.sh
+
+3. setup-unapi-quick.sh (1.9K)
+   • Setup automático one-click
+   • Valida instalação
+   • Ativa UNAPI
+   • Exibe próximos passos
+
+   Uso:
+   $ ./setup-unapi-quick.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTAÇÃO
+
+1. docs/UNAPI-WIFI.md (8.9K)
+   • Visão geral completa
+   • Componentes detalhados
+   • Instalação e configuração
+   • Guia de uso no emulador
+   • Troubleshooting e limitações
+   • Referências e próximos passos
+
+2. docs/README.md
+   • Atualizado com referência a UNAPI
+   • Escopo expandido com recursos WiFi
+
+3. docs/USO-RAPIDO.md
+   • Nova seção 5b: Configurar UNAPI WiFi
+   • Link para documentação completa
+
+4. UNAPI-IMPLEMENTATION.md (8.1K)
+   • Sumário executivo desta implementação
+   • Arquivos criados/modificados
+   • Workflow de uso
+   • Validações realizadas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 QUICK START
+
+1. Setup inicial (executar uma vez):
+   $ cd /path/to/msx-air
+   $ ./setup-unapi-quick.sh
+
+2. Iniciar emulador:
+   $ ./src/launch-msxair.sh
+   ou
+   $ ./docker-run.sh
+
+3. No emulador MSX:
+   A:> TCPIP S              # Ver status de rede
+   A:> HGET https://... /l:FILE.TXT  # Baixar arquivo
+   A:> FH                   # Abrir navegador web
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ VALIDAÇÃO
+
+[✓] ROM UNAPI presente e válida
+[✓] ROM UNAPI instalada para usuário
+[✓] 12 ferramentas UNAPI no HDD
+[✓] Documentação UNAPI presente
+[✓] Configuração smxwifi ativa
+[✓] AUTOEXEC.BAT aguarda WiFi
+[✓] Scripts auxiliares funcionando
+[✓] Testes passando
+
+Status: PRONTO PARA USO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 CAPACIDADES ATIVADAS
+
+✓ Download de arquivos via HTTP (HGET)
+✓ Consulta de status de rede (TCPIP)
+✓ Sincronização de hora (SNTP)
+✓ Telnet (TELNET)
+✓ Navegação web básica (File-Hunter)
+✓ Transferência de arquivos (TFTP)
+✓ Gerenciamento de interfaces UNAPI (HUB)
+✓ Cliente SSH (SSH) - requer ESP32 físico
+✓ Monitoramento SSH (CHKSSH) - requer ESP32 físico
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 REFERÊNCIAS
+
+• UNAPI Protocol: Oduvaldo Pavan
+• openMSX smxwifi: https://github.com/openMSX/openMSX/doc/smxwifi.md
+• TCPIP.COM: Konamiman (https://www.konamiman.com/msx/networking/)
+• File-Hunter: nataliapc/msx_filehunterbrowser
+• UNAPI Tools: ducasp/MSX-Development (GitHub)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Implementado por: Copilot (GitHub Copilot)
+Data: 27 de dezembro de 2026
+Status: ✓ Concluído e Validado
+
