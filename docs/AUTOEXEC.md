@@ -38,8 +38,17 @@ O script atualizará o `AUTOEXEC.BAT` automaticamente se o arquivo foi modificad
 O autoexec.bat padrão define:
 
 ```batch
-SET PATH=A:\TOOLS;A:\TED;A:\SOFARUN;A:\UNAPI;A:\FILEHUNT
+SET PATH=A:\TOOLS;A:\UNAPI;A:\TED;A:\SOFARUN;A:\FILEHUNT
 ```
+
+**Composição:**
+- `A:\TOOLS` - Ferramentas Nextor (utilitários críticos)
+- `A:\UNAPI` - Utilitários de rede WiFi  
+- `A:\TED` - Editor de texto
+- `A:\SOFARUN` - Framework
+- `A:\FILEHUNT` - Navegador de arquivos
+
+**Nota**: Para sintaxe completa e validação de comandos Nextor, consulte [NEXTOR-SYNTAX.md](NEXTOR-SYNTAX.md).
 
 Adicione novos diretórios ao PATH conforme necessário.
 
