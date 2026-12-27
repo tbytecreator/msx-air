@@ -118,7 +118,9 @@ if ! command -v openmsx >/dev/null 2>&1; then
     exit 1
   fi
   
-  OPENMSX_CMD="flatpak run org.openmsx.openMSX"
+  # Para Flatpak, garantir que os ROMs estejam acessíveis
+  # Usar um bind mount via Flatpak --filesystem para expor /home
+  OPENMSX_CMD="flatpak run --filesystem=home org.openmsx.openMSX"
 else
   OPENMSX_CMD="openmsx"
 fi
@@ -236,6 +238,7 @@ fi
 
 # Monta os argumentos do OpenMSX
 args=()
+
 if [[ -n "${TCL_SCRIPT}" ]]; then
   args+=( -script "${TCL_SCRIPT}" )
 fi
