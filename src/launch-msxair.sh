@@ -239,6 +239,18 @@ fi
 # Monta os argumentos do OpenMSX
 args=()
 
+# Atualizar AUTOEXEC.BAT no disco Nextor (se arquivo foi editado)
+if [[ -f "${SCRIPT_DIR}/autoexec.bat" ]]; then
+  if [[ -f "${SCRIPT_DIR}/update-autoexec.sh" ]]; then
+    echo "[INFO] Atualizando AUTOEXEC.BAT no disco Nextor..."
+    if bash "${SCRIPT_DIR}/update-autoexec.sh" >/dev/null 2>&1; then
+      echo "[INFO] ✓ AUTOEXEC.BAT atualizado"
+    else
+      echo "[WARN] Falha ao atualizar AUTOEXEC.BAT (continuando...)"
+    fi
+  fi
+fi
+
 if [[ -n "${TCL_SCRIPT}" ]]; then
   args+=( -script "${TCL_SCRIPT}" )
 fi
