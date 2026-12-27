@@ -151,7 +151,7 @@ install_openmsx() {
 
 ** RECOMENDADO PARA ESTE AMBIENTE **
 1. Docker (melhor para ambientes restringidos):
-   ./docker-run.sh
+   ./src/docker-run.sh
    (Nao requer instalacao previa de OpenMSX)
 
 ALTERNATIVAS:

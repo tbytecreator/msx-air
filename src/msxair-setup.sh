@@ -71,12 +71,12 @@ log "======================================"
 log ""
 
 # Reconstroi a imagem Docker automaticamente se Docker estiver disponivel
-if command -v docker >/dev/null 2>&1 && [[ -f "${PROJECT_ROOT}/docker-build.sh" ]]; then
+if command -v docker >/dev/null 2>&1 && [[ -f "${SCRIPT_DIR}/docker-build.sh" ]]; then
   log "======================================"
   log "Reconstruindo imagem Docker..."
   log "======================================"
   log ""
-  if bash "${PROJECT_ROOT}/docker-build.sh"; then
+  if bash "${SCRIPT_DIR}/docker-build.sh"; then
     log ""
     log "✓ Imagem Docker reconstruida com sucesso"
   else

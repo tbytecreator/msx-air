@@ -79,7 +79,7 @@
    • Exibe próximos passos
 
    Uso:
-   $ ./setup-unapi-quick.sh
+   $ ./src/setup-unapi-quick.sh
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -118,7 +118,7 @@
 2. Iniciar emulador:
    $ ./src/launch-msxair.sh
    ou
-   $ ./docker-run.sh
+   $ ./src/docker-run.sh
 
 3. No emulador MSX:
    A:> TCPIP S              # Ver status de rede

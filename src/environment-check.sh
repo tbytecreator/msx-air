@@ -75,19 +75,19 @@ check_environment() {
     else
       log "Voce esta em um container SEM OpenMSX"
       log "Opcoes:"
-      log "1. Reinstale o container com: docker-run.sh"
-      log "2. Tente instalar em tempo de execucao com: openmsx-install.sh"
+      log "1. Reinstale o container com: ./src/docker-run.sh"
+      log "2. Tente instalar em tempo de execucao com: ./src/openmsx-install.sh"
     fi
   else
     if [[ ${openmsx_available} -eq 1 ]]; then
       log "OpenMSX esta instalado localmente"
-      log "Execute: launch-msxair.sh"
+      log "Execute: ./src/launch-msxair.sh"
     elif [[ ${docker_available} -eq 1 ]]; then
       log "Docker esta disponivel (recomendado)"
-      log "Execute: docker-run.sh"
+      log "Execute: ./src/docker-run.sh"
     elif [[ ${flatpak_available} -eq 1 ]]; then
       log "Flatpak esta disponivel"
-      log "Execute: openmsx-install.sh"
+      log "Execute: ./src/openmsx-install.sh"
     else
       error "Nenhum metodo de instalacao disponivel"
     fi

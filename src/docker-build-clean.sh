@@ -78,7 +78,7 @@ if docker build \
   echo "=================================================="
   if [[ $local_results -eq 0 ]]; then
     echo "✓ BUILD SUCESSO - Todas as dependências presentes"
-    echo "Você pode agora executar: ./docker-run.sh"
+    echo "Você pode agora executar: ./src/docker-run.sh"
   else
     echo "⚠ BUILD COMPLETO - Mas faltam dependências"
     echo "Verifique o docker/Dockerfile"

@@ -285,7 +285,7 @@ Criado script Python que gera diretamente uma imagem de disco rigido com estrutu
    - Adicionado `python3` as dependencias instaladas
    - Imagem HDD gerada durante o build via `create-nextor-hdd.py`
 
-3. `docker-run.sh`
+3. `src/docker-run.sh`
    - Adicionado volume `$HOME/MSX/media` montado em `/root/MSX/media`
    - Permite que imagem HDD do host seja usada dentro do container
 
@@ -542,7 +542,7 @@ Apos o setup nativo, o usuario precisava rodar `./docker-build.sh` manualmente p
 
 1. `src/msxair-setup.sh`
    - `launch-msxair.sh` removido do array `SETUP_SCRIPTS` (evita que o emulador bloqueie o resto do setup)
-   - Apos os scripts de setup, verifica se `docker` esta disponivel e executa `docker-build.sh` automaticamente
+   - Apos os scripts de setup, verifica se `docker` esta disponivel e executa `src/docker-build.sh` automaticamente
    - Falha do Docker nao aborta o setup (o ambiente nativo ja esta configurado)
    - Ao final, chama `launch-msxair.sh` explicitamente para iniciar o emulador
 

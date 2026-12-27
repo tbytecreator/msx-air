@@ -31,7 +31,7 @@ fi
 # Verifica se a imagem local existe
 if ! docker image inspect "$LOCAL_IMAGE" &>/dev/null; then
   echo "❌ Imagem local '$LOCAL_IMAGE' não encontrada"
-  echo "Execute './docker-build.sh' para construir a imagem primeiro"
+  echo "Execute './src/docker-build.sh' para construir a imagem primeiro"
   exit 1
 fi
 

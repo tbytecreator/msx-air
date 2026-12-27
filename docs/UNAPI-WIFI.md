@@ -122,7 +122,7 @@ Exibe status, caminhos dos arquivos, ferramentas disponíveis e exemplos de uso.
 
 ```bash
 # Docker
-./docker-run.sh
+./src/docker-run.sh
 
 # Nativo
 ./src/launch-msxair.sh

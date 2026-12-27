@@ -68,7 +68,7 @@ Inicie a instalação nativa:
 Ou inicie o container:
 
 ```bash
-./docker-run.sh
+./src/docker-run.sh
 ```
 
 O script Docker monta `~/MSX/media` se o diretório existir, além de montar

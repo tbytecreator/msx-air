@@ -43,8 +43,8 @@
 │       ├── machines/
 │       └── extensions/
 │           └── Nextor-2.1.4.SunriseIDE.blueMSX.rom  (baixado por download-nextor-latest.sh)
-├── docker-build.sh
-├── docker-run.sh
+├── src/docker-build.sh
+├── src/docker-run.sh
 ├── msxair.md
 └── openmsx-install.sh
 ```

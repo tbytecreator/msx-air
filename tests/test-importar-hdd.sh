@@ -124,7 +124,7 @@ while [[ ! -e "$TEST_SIGNAL_DIR/docker-stop" ]]; do sleep 0.1; done
 EOF
 chmod +x "$tmp/docker-bin/"*
 PATH="$tmp/docker-bin:$PATH" DISPLAY=:123 WAYLAND_DISPLAY= \
-  bash "$ROOT/docker-run.sh" >"$tmp/docker.log" 2>&1 &
+  bash "$ROOT/src/docker-run.sh" >"$tmp/docker.log" 2>&1 &
 launcher_pid=$!
 for _ in {1..100}; do
   [[ -e "$tmp/docker-started" ]] && break

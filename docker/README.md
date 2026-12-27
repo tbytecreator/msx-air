@@ -94,7 +94,7 @@ se o arquivo ja existir. O importador nao sobrescreve arquivos e cria um backup.
 apos a importacao.
 
 Para executar sem UNAPI, por exemplo para liberar o slot de uma ROM
-configurada em `AUTOSTART_ROM`, use `MSXAIR_UNAPI=0 ./docker-run.sh` ou
+configurada em `AUTOSTART_ROM`, use `MSXAIR_UNAPI=0 ./src/docker-run.sh` ou
 `docker run -e MSXAIR_UNAPI=0 ...`. O launcher recusa iniciar com UNAPI e
 `AUTOSTART_ROM` simultaneos para evitar conflito de slots. O launcher nativo
 tambem ativa UNAPI por padrao e requer openMSX 22 ou superior; a BIOS e
@@ -215,7 +215,7 @@ else
 fi
 ```
 
-Depois use `./docker-run.sh`; ele monta o diretorio do host. Os launchers
+Depois use `./src/docker-run.sh`; ele monta o diretorio do host. Os launchers
 atuais e o importador coordenam o acesso por bloqueio. Esse bloqueio nao
 protege contra containers antigos, comandos Docker diretos, outras instancias
 do openMSX ou ferramentas que nao o respeitem: encerre-os antes de importar

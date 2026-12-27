@@ -144,7 +144,7 @@ if [[ ${all_ok} -eq 0 ]]; then
   echo "✓ UNAPI WiFi is fully configured and ready!"
   echo ""
   echo "Next steps:"
-  echo "  1. Run: cd /home/tbytecreator/Dev/tbc/msx-air && ./docker-run.sh"
+  echo "  1. Run: cd /home/tbytecreator/Dev/tbc/msx-air && ./src/docker-run.sh"
   echo "     or: ./src/launch-msxair.sh"
   echo "  2. In MSX: use TCPIP S to check network status"
   echo "  3. Download files with: HGET https://example.com/ /l:FILE.TXT"

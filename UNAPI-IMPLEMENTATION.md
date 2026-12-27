@@ -220,7 +220,7 @@ cd /home/tbytecreator/Dev/tbc/msx-air
 ./src/launch-msxair.sh
 
 # Ou via Docker
-./docker-run.sh
+./src/docker-run.sh
 ```
 
 **No emulador MSX**:
