@@ -102,6 +102,19 @@ Se houver alterações, o comando cria um backup `msxair-hdd.dsk.backup.*` no
 mesmo diretório antes de substituir o HDD. Não é necessário recriar o disco.
 Para HDDs de outros locais, informe o caminho completo da imagem no comando.
 
+#### ROMs que travam ou parecem ignorar o teclado
+
+Alguns jogos tentam escrever sobre o próprio código como proteção contra cópia
+(ex.: King's Valley). Se o SofaRun os carregar em RAM, o jogo trava e parece que
+o teclado parou. Por isso `EXTENSIONS` inclui o cartucho flash
+`MegaFlashROM_SCC`, que o SofaRun escolhe automaticamente, e o `slotexpander`,
+necessário para acomodá-lo junto com o HD e a rede. Ao usar um flash, o SofaROM
+mostra `Device: MegaFlashROM SCC` antes de iniciar a ROM.
+
+O SofaROM anota em `A:\SETTINGS\SROM.FLH` o que já gravou no flash. O launcher
+apaga esse arquivo a cada início, para que a ROM seja regravada mesmo que o
+flash emulado tenha sido perdido (como em um container com `--rm`).
+
 ## 3. Importar arquivos para o HDD
 
 O importador é executado **no host**, sem recompilar ou reconstruir a imagem

@@ -527,7 +527,12 @@ def repair_sofarun(image, source, lock, locked):
             data = path.read_bytes()
             changes[name] = dos_text(data) if is_sofarun_text(name) else data
 
-    if not changes and not missing_dirs:
+    # SROM.FLH diz o que ja esta gravado no flash. Se o flash emulado se perder
+    # (ex.: container --rm), o SofaROM nao regrava e a ROM abre em tela vazia.
+    stale_flash_cache = ('SETTINGS' in root and
+                         'SROM.FLH' in directory_entries(disk, '::/SETTINGS/'))
+
+    if not changes and not missing_dirs and not stale_flash_cache:
         print("[INFO] SofaRun ja instalado e normalizado.")
         return
     if locked:
@@ -535,6 +540,11 @@ def repair_sofarun(image, source, lock, locked):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise RuntimeError("HDD em uso por outra operacao. Feche o emulador e tente novamente.")
+
+    if stale_flash_cache:
+        mtool('mdel', disk, '::/SETTINGS/SROM.FLH')
+    if not changes and not missing_dirs:
+        return
 
     with tempfile.TemporaryDirectory(prefix='.sofarun-', dir=image.parent) as tmp:
         work = Path(tmp) / 'hdd.dsk'

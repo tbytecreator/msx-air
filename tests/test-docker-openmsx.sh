@@ -22,7 +22,7 @@ if ldd /usr/bin/openmsx | grep -q 'not found'; then
   echo "Bibliotecas do openMSX ausentes" >&2
   exit 1
 fi
-for extension in programmabledevice smxwifi nextor-ide; do
+for extension in programmabledevice smxwifi nextor-ide slotexpander MegaFlashROM_SCC; do
   test -f "/usr/share/openmsx/extensions/${extension}.xml"
 done
 
@@ -40,11 +40,15 @@ TCL
 
 timeout 90 /opt/msxair/src/launch-msxair.sh
 grep -Fx 'machine=Panasonic_FS-A1GT' /tmp/msxair-boot-check
-if [[ "$MSXAIR_UNAPI" == 1 ]]; then
-  grep -Fx 'extensions=nextor-ide smxwifi' /tmp/msxair-boot-check
+if [[ "$TEST_PRECONFIGURED_SMXWIFI" == 1 ]]; then
+  expected='nextor-ide smxwifi'
 else
-  grep -Fx 'extensions=nextor-ide' /tmp/msxair-boot-check
+  expected='slotexpander nextor-ide smxwifi MegaFlashROM_SCC'
 fi
+if [[ "$MSXAIR_UNAPI" != 1 ]]; then
+  expected="${expected/ smxwifi/}"
+fi
+grep -Fx "extensions=$expected" /tmp/msxair-boot-check
 grep -Fx 'hdd=hda: /root/MSX/media/msxair-hdd.dsk' /tmp/msxair-boot-check
 grep -Fx 'floppy=diska: /root/MSX/media/msxair-empty-floppy.dsk' /tmp/msxair-boot-check
 SH

@@ -84,6 +84,13 @@ class SofaRunTest(unittest.TestCase):
         self.assertEqual(self.read('::/SOFARUN/SR.TXT'), b'one\r\ntwo\r\n')
         self.assertEqual(self.read('::/SOFARUN/SR.COM'), b'custom binary')
 
+    def test_discards_flash_cache_and_keeps_other_settings(self):
+        self.write('::/SETTINGS/SROM.FLH', b'cache')
+        self.write('::/SETTINGS/SR.SST', b'settings')
+        hdd.install_sofarun(self.image, self.software)
+        self.assertEqual(self.entries('::/SETTINGS/'), {'SR.SST': False})
+        self.assertEqual(list(self.base.glob('hdd.dsk.backup.*')), [])
+
     def test_rejects_conflicting_directory_without_changing_hdd(self):
         hdd.mtool('mrd', self.disk, '::/SAVES')
         self.write('::/SAVES', b'conflict')
