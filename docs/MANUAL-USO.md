@@ -104,6 +104,24 @@ sudo apt-get install bash coreutils mtools python3 util-linux
 
 4. Inicie novamente o MSX Air e liste a raiz da primeira partição no Nextor.
 
+### Comando `addnextor`
+
+Para copiar um único arquivo de qualquer diretório, crie uma vez o link do
+comando, a partir da raiz do repositório:
+
+```bash
+mkdir -p ~/.local/bin
+ln -s "$PWD/src/addnextor.sh" ~/.local/bin/addnextor
+```
+
+Com `~/.local/bin` no `PATH`, use:
+
+```bash
+addnextor JOGO.ROM
+```
+
+O `addnextor` usa o importador, portanto valem as mesmas regras abaixo.
+
 Os arquivos são importados para a raiz da primeira partição FAT16. A operação
 não sobrescreve arquivos ou diretórios existentes e aceita apenas arquivos
 regulares com nomes 8.3: nome de até oito caracteres e extensão opcional de

@@ -66,7 +66,7 @@ Esta base cobre:
 - Mapeamento condicional de dispositivos graficos e de audio (compativel com Crostini/Chromebook)
 - Volume `~/MSX/media` montado para acesso ao HDD do host
 - Scripts de build e execucao automatizados
-- Importacao de arquivos para o HDD existente com `./src/importar-hdd.sh`
+- Importacao de arquivos para o HDD existente com `./src/importar-hdd.sh` ou com o comando `addnextor <arquivo>` (veja `docs/MANUAL-USO.md`)
 
 **Deteccao inteligente:**
 

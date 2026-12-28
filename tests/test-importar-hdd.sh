@@ -68,6 +68,18 @@ if mdir -i "$image@@$offset" ::/NOVO.TXT >/dev/null 2>&1; then
   exit 1
 fi
 
+# addnextor chamado por link no PATH, com caminho relativo
+mkdir -p "$tmp/cmd"
+ln -s "$ROOT/src/addnextor.sh" "$tmp/cmd/addnextor"
+printf 'via addnextor\n' > "$tmp/files/meu.txt"
+(cd "$tmp/files" && PATH="$tmp/cmd:$PATH" addnextor meu.txt)
+mcopy -i "$image@@$offset" ::/MEU.TXT "$tmp/export.add"
+cmp "$tmp/files/meu.txt" "$tmp/export.add"
+if "$tmp/cmd/addnextor" "$tmp/files/NOVO.TXT" "$tmp/files/meu.txt"; then
+  echo "addnextor com dois arquivos deveria falhar" >&2
+  exit 1
+fi
+
 mkdir -p "$tmp/launcher" "$tmp/openmsx-bin"
 cp "$ROOT/src/launch-msxair.sh" "$tmp/launcher/"
 cat > "$tmp/launcher/msxair.conf" <<'EOF'

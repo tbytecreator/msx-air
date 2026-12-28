@@ -23,6 +23,7 @@
 │   ├── create-nextor-hdd.py
 │   ├── download-nextor-latest.sh
 │   ├── init-fullscreen.tcl
+│   ├── addnextor.sh
 │   ├── importar-hdd.sh
 │   ├── install-host-deps.sh
 │   ├── openmsx-install.sh
@@ -110,6 +111,9 @@
   - Particoes 2 e 3: vazias para uso geral
   - Nao depende do openMSX (gera imagem diretamente via Python)
   - Uso: `python3 create-nextor-hdd.py [caminho-saida] [dir-nextor-files]`
+
+- `src/addnextor.sh`
+  - Comando `addnextor <arquivo>`: copia um arquivo para a raiz do HDD via `importar-hdd.sh`
 
 - `src/importar-hdd.sh`
   - Importa arquivos 8.3 para a primeira particao FAT16 da imagem existente
