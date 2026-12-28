@@ -123,11 +123,13 @@ addnextor JOGO.ROM
 O `addnextor` usa o importador, portanto valem as mesmas regras abaixo.
 
 Os arquivos são importados para a raiz da primeira partição FAT16. A operação
-não sobrescreve arquivos ou diretórios existentes e aceita apenas arquivos
-regulares com nomes 8.3: nome de até oito caracteres e extensão opcional de
-até três. Use letras, números ou `_`; `-` também é permitido no nome, mas não
-na extensão. Nomes são gravados em maiúsculas. Renomeie arquivos incompatíveis
-ou conflitantes antes de importá-los.
+sobrescreve automaticamente arquivos existentes com o mesmo nome, sem
+confirmar, mas não sobrescreve diretórios. Aceita apenas arquivos regulares com
+nomes 8.3: nome de até oito caracteres e extensão opcional de até três. Use
+letras, números ou `_`; `-` também é permitido no nome, mas não na extensão.
+Nomes são gravados em maiúsculas e a comparação ignora maiúsculas e minúsculas.
+Renomeie arquivos incompatíveis ou que conflitem com diretórios antes de
+importá-los.
 
 O script salva um backup `msxair-hdd.dsk.backup.*` no mesmo diretório e só
 substitui o HDD após concluir todas as cópias. Para restaurar um backup, feche

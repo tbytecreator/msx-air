@@ -36,10 +36,30 @@ backups=("$image".backup.*)
 [[ $(sha256sum "${backups[0]}" | cut -d' ' -f1) == "$original" ]]
 
 after=$(sha256sum "$image" | cut -d' ' -f1)
-if bash "$ROOT/src/importar-hdd.sh" "$tmp/files/JOGO.ROM"; then
-  echo "Conflito deveria falhar" >&2
+printf 'novo\n' > "$tmp/files/JOGO.ROM"
+bash "$ROOT/src/importar-hdd.sh" "$tmp/files/JOGO.ROM"
+mcopy -i "$image@@$offset" ::/JOGO.ROM "$tmp/export.rom"
+cmp "$tmp/files/JOGO.ROM" "$tmp/export.rom"
+backups=("$image".backup.*)
+[[ ${#backups[@]} -eq 2 ]]
+for backup in "${backups[@]}"; do
+  if [[ $(sha256sum "$backup" | cut -d' ' -f1) == "$after" ]]; then
+    break
+  fi
+done
+[[ $(sha256sum "$backup" | cut -d' ' -f1) == "$after" ]]
+
+after=$(sha256sum "$image" | cut -d' ' -f1)
+printf 'tentativa\n' > "$tmp/files/JOGO.ROM"
+printf 'nao deve entrar\n' > "$tmp/files/TOOLS"
+if bash "$ROOT/src/importar-hdd.sh" "$tmp/files/JOGO.ROM" "$tmp/files/TOOLS"; then
+  echo "Conflito com diretorio deveria falhar" >&2
   exit 1
 fi
+mdir -i "$image@@$offset" ::/TOOLS/NSYSVER.COM >/dev/null
+mcopy -i "$image@@$offset" ::/JOGO.ROM "$tmp/export.rom"
+printf 'novo\n' | cmp - "$tmp/export.rom"
+[[ $(sha256sum "$image" | cut -d' ' -f1) == "$after" ]]
 printf x > "$tmp/files/nome-longo.rom"
 if bash "$ROOT/src/importar-hdd.sh" "$tmp/files/nome-longo.rom"; then
   echo "Nome invalido deveria falhar" >&2
@@ -56,13 +76,20 @@ flock -u 8
 exec 8>&-
 [[ $(sha256sum "$image" | cut -d' ' -f1) == "$after" ]]
 
-printf '#!/usr/bin/env bash\nexit 1\n' > "$tmp/bin/mcopy"
+real_mcopy=$(command -v mcopy)
+cat > "$tmp/bin/mcopy" <<'EOF'
+#!/usr/bin/env bash
+if [[ "${!#}" == "::/JOGO.ROM" ]]; then exit 1; fi
+exec "$REAL_MCOPY" "$@"
+EOF
 chmod +x "$tmp/bin/mcopy"
-if PATH="$tmp/bin:$PATH" bash "$ROOT/src/importar-hdd.sh" "$tmp/files/NOVO.TXT"; then
+if REAL_MCOPY="$real_mcopy" PATH="$tmp/bin:$PATH" bash "$ROOT/src/importar-hdd.sh" "$tmp/files/NOVO.TXT" "$tmp/files/JOGO.ROM"; then
   echo "Falha de copia deveria falhar" >&2
   exit 1
 fi
 [[ $(sha256sum "$image" | cut -d' ' -f1) == "$after" ]]
+mcopy -i "$image@@$offset" ::/JOGO.ROM "$tmp/export.rom"
+printf 'novo\n' | cmp - "$tmp/export.rom"
 if mdir -i "$image@@$offset" ::/NOVO.TXT >/dev/null 2>&1; then
   echo "Arquivo nao deveria existir apos falha" >&2
   exit 1
@@ -75,13 +102,25 @@ printf 'via addnextor\n' > "$tmp/files/meu.txt"
 (cd "$tmp/files" && PATH="$tmp/cmd:$PATH" addnextor meu.txt)
 mcopy -i "$image@@$offset" ::/MEU.TXT "$tmp/export.add"
 cmp "$tmp/files/meu.txt" "$tmp/export.add"
+before_add=$(sha256sum "$image" | cut -d' ' -f1)
+printf 'substituido\n' > "$tmp/files/MeU.TxT"
+(cd "$tmp/files" && PATH="$tmp/cmd:$PATH" addnextor MeU.TxT)
+mcopy -i "$image@@$offset" ::/MEU.TXT "$tmp/export.add"
+cmp "$tmp/files/MeU.TxT" "$tmp/export.add"
+backups=("$image".backup.*)
+for backup in "${backups[@]}"; do
+  if [[ $(sha256sum "$backup" | cut -d' ' -f1) == "$before_add" ]]; then
+    break
+  fi
+done
+[[ $(sha256sum "$backup" | cut -d' ' -f1) == "$before_add" ]]
 if "$tmp/cmd/addnextor" "$tmp/files/NOVO.TXT" "$tmp/files/meu.txt"; then
   echo "addnextor com dois arquivos deveria falhar" >&2
   exit 1
 fi
 
 mkdir -p "$tmp/launcher" "$tmp/openmsx-bin"
-cp "$ROOT/src/launch-msxair.sh" "$tmp/launcher/"
+cp "$ROOT/src/launch-msxair.sh" "$ROOT/src/init-fullscreen.tcl" "$tmp/launcher/"
 cat > "$tmp/launcher/msxair.conf" <<'EOF'
 MEDIA_DIR="${HOME}/roms/msx"
 MACHINE="teste"
@@ -97,7 +136,7 @@ while [[ ! -e "$TEST_SIGNAL_DIR/stop" ]]; do sleep 0.1; done
 EOF
 chmod +x "$tmp/openmsx-bin/openmsx"
 export TEST_SIGNAL_DIR="$tmp"
-PATH="$tmp/openmsx-bin:$PATH" bash "$tmp/launcher/launch-msxair.sh" >"$tmp/launcher.log" 2>&1 &
+MSXAIR_UNAPI=0 PATH="$tmp/openmsx-bin:$PATH" bash "$tmp/launcher/launch-msxair.sh" >"$tmp/launcher.log" 2>&1 &
 launcher_pid=$!
 for _ in {1..100}; do
   [[ -e "$tmp/started" ]] && break

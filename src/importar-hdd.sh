@@ -6,7 +6,7 @@ HDD_IMAGE="${HOME}/MSX/media/msxair-hdd.dsk"
 
 if [[ $# -eq 0 ]]; then
   echo "Uso: $0 arquivo [arquivo ...]" >&2
-  echo "Importa arquivos 8.3 para a raiz da primeira particao do HDD." >&2
+  echo "Importa ou sobrescreve arquivos 8.3 na raiz da primeira particao do HDD." >&2
   exit 1
 fi
 
@@ -76,15 +76,17 @@ PY
 )
 
 disk="${HDD_IMAGE}@@${offset}"
-if ! mdir -i "$disk" ::/ >/dev/null; then
+if ! entries=$(mdir -a -b -i "$disk" ::/); then
   echo "[ERRO] Nao foi possivel ler a primeira particao do HDD." >&2
   exit 1
 fi
 for name in "${names[@]}"; do
-  if mdir -i "$disk" "::/${name}" >/dev/null 2>&1; then
-    echo "[ERRO] Arquivo ou diretorio ja existe no HDD: $name" >&2
-    exit 1
-  fi
+  while IFS= read -r entry; do
+    if [[ "${entry^^}" == "::/${name}/" ]]; then
+      echo "[ERRO] Diretorio ja existe no HDD: $name" >&2
+      exit 1
+    fi
+  done <<< "$entries"
 done
 
 backup=$(mktemp "${HDD_IMAGE}.backup.XXXXXXXX")
@@ -99,7 +101,7 @@ work=$(mktemp "${HDD_IMAGE}.import.XXXXXXXX")
 trap 'rm -f -- "$work"' EXIT
 cp -p -- "$HDD_IMAGE" "$work"
 for i in "${!sources[@]}"; do
-  if ! mcopy -n -i "${work}@@${offset}" "${sources[$i]}" "::/${names[$i]}"; then
+  if ! mcopy -o -i "${work}@@${offset}" "${sources[$i]}" "::/${names[$i]}"; then
     echo "[ERRO] Falha ao importar ${names[$i]}; HDD original nao alterado." >&2
     exit 1
   fi

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Copia um arquivo para a raiz do HD Nextor: addnextor <nomedoarquivo>
+# Copia ou sobrescreve um arquivo na raiz do HD Nextor: addnextor <nomedoarquivo>
 
 set -euo pipefail
 

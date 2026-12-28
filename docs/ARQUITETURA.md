@@ -113,10 +113,11 @@
   - Uso: `python3 create-nextor-hdd.py [caminho-saida] [dir-nextor-files]`
 
 - `src/addnextor.sh`
-  - Comando `addnextor <arquivo>`: copia um arquivo para a raiz do HDD via `importar-hdd.sh`
+  - Comando `addnextor <arquivo>`: copia ou sobrescreve um arquivo na raiz do HDD via `importar-hdd.sh`
 
 - `src/importar-hdd.sh`
   - Importa arquivos 8.3 para a primeira particao FAT16 da imagem existente
+  - Sobrescreve arquivos com o mesmo nome, mas preserva diretorios conflitantes
   - Cria backup e coordena o acesso com os launchers do projeto
 
 - `src/create-hdd-image.sh` ⭐
