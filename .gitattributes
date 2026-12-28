@@ -1,2 +1,14 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# SofaRun: manter fontes legiveis no Git; o instalador converte textos para CRLF no HD.
+src/hdd-software/SOFARUN/*.INI text eol=lf
+src/hdd-software/SOFARUN/*.TXT text eol=lf
+src/hdd-software/SOFARUN/*.COM binary
+src/hdd-software/SOFARUN/*.BAS binary
+src/hdd-software/SOFARUN/*.LDR binary
+src/hdd-software/SOFARUN/*.ROM binary
+src/hdd-software/SOFARUN/*.GM1 binary
+src/hdd-software/SOFARUN/*.GM2 binary
+src/hdd-software/SOFARUN/*.ZIP binary
+src/hdd-software/SOFARUN/LOADCAS binary

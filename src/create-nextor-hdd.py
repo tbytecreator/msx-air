@@ -19,9 +19,13 @@ import math
 import mmap
 import os
 import re
+import shutil
 import struct
+import subprocess
 import sys
+import tempfile
 import time
+from pathlib import Path
 
 SECTOR_SIZE = 512
 SECTORS_PER_TRACK = 63
@@ -52,6 +56,18 @@ AUTOEXEC = (
     b"A:\\TOOLS\\NSYSVER\r\n"
     b"ECHO.\r\n"
 )
+
+SOFARUN_DIRS = ('SAVES', 'TMP', 'SETTINGS')
+SOFARUN_TEXT = {'.INI', '.TXT'}
+
+
+def is_sofarun_text(name):
+    return Path(name).suffix.upper() in SOFARUN_TEXT
+
+
+def dos_text(data):
+    """Normaliza texto MSX-DOS sem alterar arquivos binarios."""
+    return data.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
 
 
 def lba_to_chs(lba):
@@ -130,13 +146,16 @@ def create_mbr(partitions):
 class Node:
     """Arquivo (data/path) ou diretório (children) a ser gravado."""
 
-    def __init__(self, name, path=None, data=None, children=None):
+    def __init__(self, name, path=None, data=None, children=None, sofarun=False):
         self.name = name          # nome 8.3 já resolvido
         self.path = path
         self.data = data
         self.children = children  # None para arquivo
+        self.sofarun = sofarun
         self.size = len(data) if data is not None else (
             os.path.getsize(path) if path else 0)
+        if self.sofarun and self.path and is_sofarun_text(self.name):
+            self.size = len(dos_text(read_node(self)))
 
     @property
     def is_dir(self):
@@ -162,7 +181,7 @@ def to_83(name, used):
     return candidate, ext
 
 
-def scan_dir(path):
+def scan_dir(path, sofarun=False):
     """Lê um diretório do host de forma recursiva, ignorando o que não é regular."""
     used = set()
     children = []
@@ -172,10 +191,10 @@ def scan_dir(path):
             continue
         if os.path.isdir(full):
             b, _ = to_83(entry.replace('.', '_'), used)
-            children.append(Node(b, children=scan_dir(full)))
+            children.append(Node(b, children=scan_dir(full, sofarun), sofarun=sofarun))
         elif os.path.isfile(full):
             b, e = to_83(entry, used)
-            children.append(Node(f'{b}.{e}' if e else b, path=full))
+            children.append(Node(f'{b}.{e}' if e else b, path=full, sofarun=sofarun))
     return children
 
 
@@ -188,7 +207,8 @@ def read_node(node):
     if node.data is not None:
         return node.data
     with open(node.path, 'rb') as f:
-        return f.read()
+        data = f.read()
+    return dos_text(data) if node.sofarun and is_sofarun_text(node.name) else data
 
 
 def estimate_clusters(nodes, cluster_size):
@@ -336,7 +356,13 @@ def build_partition1_tree(nextor_dir, media_dir, software_dir=None):
             full = os.path.join(software_dir, entry)
             if os.path.isdir(full):
                 b, _ = to_83(entry.replace('.', '_'), used)
-                nodes.append(Node(b, children=scan_dir(full)))
+                sofarun = b == 'SOFARUN'
+                nodes.append(Node(b, children=scan_dir(full, sofarun), sofarun=sofarun))
+                if sofarun:
+                    for directory in SOFARUN_DIRS:
+                        if (directory, '') not in used:
+                            used.add((directory, ''))
+                            nodes.append(Node(directory, children=[]))
 
     if media_dir and os.path.isdir(media_dir):
         nodes.append(Node('ROMS', children=scan_dir(media_dir)))
@@ -404,8 +430,154 @@ def create_hdd_image(output_path, nextor_files_dir=None, media_dir=None, softwar
     return total_size
 
 
+def partition_offset(image):
+    with open(image, 'rb') as f:
+        mbr = f.read(SECTOR_SIZE)
+        if len(mbr) != SECTOR_SIZE or mbr[510:512] != b'\x55\xaa':
+            raise RuntimeError("MBR invalido na imagem HDD.")
+        start, size = struct.unpack_from('<II', mbr, 454)
+        if mbr[450] not in (0x04, 0x06, 0x0e) or not start or not size:
+            raise RuntimeError("Primeira particao FAT16 inexistente ou invalida.")
+        if (start + size) * SECTOR_SIZE > os.fstat(f.fileno()).st_size:
+            raise RuntimeError("Primeira particao ultrapassa o tamanho da imagem.")
+        f.seek(start * SECTOR_SIZE)
+        boot = f.read(SECTOR_SIZE)
+        if (len(boot) != SECTOR_SIZE or boot[510:512] != b'\x55\xaa' or
+                struct.unpack_from('<H', boot, 11)[0] != SECTOR_SIZE or
+                not boot[13] or not struct.unpack_from('<H', boot, 14)[0] or
+                not boot[16] or not struct.unpack_from('<H', boot, 17)[0] or
+                not struct.unpack_from('<H', boot, 22)[0]):
+            raise RuntimeError("Setor de boot da primeira particao invalido.")
+        return start * SECTOR_SIZE
+
+
+def mtool(command, disk, *args, check=True):
+    return subprocess.run([command, '-i', disk, *map(str, args)],
+                          check=check, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+def directory_entries(disk, path):
+    result = mtool('mdir', disk, '-a', '-b', path)
+    return {entry.decode('ascii').rstrip('/').rsplit('/', 1)[-1].upper():
+            entry.endswith(b'/') for entry in result.stdout.splitlines()}
+
+
+def install_sofarun(image, software_dir, locked=False):
+    """Instala/normaliza SofaRun em um HDD existente sem sobrescrever configuracoes."""
+    import fcntl
+
+    for command in ('mdir', 'mcopy', 'mmd'):
+        if not shutil.which(command):
+            raise RuntimeError(f"Dependencia ausente: {command} (instale o pacote mtools).")
+    image = Path(image)
+    if not image.is_file() or image.is_symlink():
+        raise RuntimeError(f"HDD inexistente ou link simbolico: {image}")
+    source = Path(software_dir) / 'SOFARUN'
+    if not (source / 'SR.COM').is_file():
+        raise RuntimeError(f"Pacote SofaRun ausente: {source}")
+
+    lock = None
+    if locked:
+        lock = 9
+    else:
+        lock = os.open(str(image.parent / '.msxair-hdd.lock'), os.O_CREAT | os.O_RDWR, 0o666)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            os.close(lock)
+            raise RuntimeError("HDD em uso pelo MSX Air ou por outra operacao. Feche o emulador.")
+
+    try:
+        return repair_sofarun(image, source, lock, locked)
+    finally:
+        if locked:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+        else:
+            os.close(lock)
+
+
+def repair_sofarun(image, source, lock, locked):
+    import fcntl
+
+    offset = partition_offset(image)
+    disk = f'{image}@@{offset}'
+    root = directory_entries(disk, '::/')
+    if 'SOFARUN' in root and not root['SOFARUN']:
+        raise RuntimeError("SOFARUN na raiz do HDD nao e um diretorio.")
+    for name in SOFARUN_DIRS:
+        if name in root and not root[name]:
+            raise RuntimeError(f"{name} na raiz do HDD nao e um diretorio.")
+    missing_dirs = [name for name in SOFARUN_DIRS if name not in root]
+    if 'SOFARUN' not in root:
+        missing_dirs.insert(0, 'SOFARUN')
+    existing = directory_entries(disk, '::/SOFARUN/') if 'SOFARUN' in root else {}
+    files = sorted(source.iterdir())
+    changes = {}
+    for path in files:
+        name = path.name.upper()
+        if name in existing:
+            if existing[name]:
+                raise RuntimeError(f"{name} em SOFARUN nao e um arquivo.")
+            if is_sofarun_text(name):
+                data = mtool('mcopy', disk, f'::/SOFARUN/{name}', '-').stdout
+                normalized = dos_text(data)
+                if data != normalized:
+                    changes[name] = normalized
+        elif path.is_file():
+            data = path.read_bytes()
+            changes[name] = dos_text(data) if is_sofarun_text(name) else data
+
+    if not changes and not missing_dirs:
+        print("[INFO] SofaRun ja instalado e normalizado.")
+        return
+    if locked:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("HDD em uso por outra operacao. Feche o emulador e tente novamente.")
+
+    with tempfile.TemporaryDirectory(prefix='.sofarun-', dir=image.parent) as tmp:
+        work = Path(tmp) / 'hdd.dsk'
+        shutil.copy2(image, work)
+        work_disk = f'{work}@@{offset}'
+        for name in missing_dirs:
+            mtool('mmd', work_disk, f'::/{name}')
+        for name, data in changes.items():
+            local = Path(tmp) / name
+            local.write_bytes(data)
+            mtool('mcopy', work_disk, '-o', local, f'::/SOFARUN/{name}')
+
+        backup_fd, backup = tempfile.mkstemp(prefix=image.name + '.backup.', dir=image.parent)
+        os.close(backup_fd)
+        try:
+            shutil.copy2(image, backup)
+        except OSError:
+            os.unlink(backup)
+            raise
+        try:
+            os.replace(work, image)
+        except OSError:
+            print(f"[ERRO] HDD original preservado; backup: {backup}", file=sys.stderr)
+            raise
+    print(f"[OK] SofaRun atualizado: {len(changes)} arquivo(s), "
+          f"{len(missing_dirs)} diretorio(s). Backup: {backup}")
+
+
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
+
+    if len(sys.argv) >= 3 and sys.argv[1] == '--install-sofarun':
+        try:
+            install_sofarun(sys.argv[2], os.path.join(script_dir, 'hdd-software'),
+                            '--locked' in sys.argv[3:])
+        except (OSError, RuntimeError, subprocess.CalledProcessError) as exc:
+            if isinstance(exc, subprocess.CalledProcessError):
+                detail = exc.stderr.decode(errors='replace').strip()
+            else:
+                detail = str(exc)
+            print(f"[ERRO] SofaRun: {detail}", file=sys.stderr)
+            return 1
+        return 0
 
     output_path = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/MSX/media/msxair-hdd.dsk')
     nextor_dir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(script_dir, 'nextor-boot-files')
@@ -439,4 +611,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -62,6 +62,7 @@ RUN apt-get update --fix-missing \
         libpng16-16 \
         libglew2.2 \
         libtcl8.6 \
+        mtools \
         python3 \
         util-linux \
     && ldconfig

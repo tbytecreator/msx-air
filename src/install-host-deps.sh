@@ -34,7 +34,7 @@ declare -a REQUIRED_LIBS=(
   "zlib1g"                # Compression library
   "bash"                  # Interpretador dos scripts
   "coreutils"             # realpath, mktemp, cp, mv e rm
-  "mtools"                # mcopy e mdir
+  "mtools"                # mcopy, mdir e mmd (importacao e SofaRun)
   "python3"               # Leitura da tabela de particoes
   "util-linux"            # flock
 )

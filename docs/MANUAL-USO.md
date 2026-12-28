@@ -82,6 +82,26 @@ habilitada, o launcher utiliza `~/MSX/media/msxair-hdd.dsk`. Se o arquivo não
 existir, tenta criar um HDD novo. Identifique a unidade correspondente à primeira
 partição no Nextor e use `DIR` para listar seus arquivos.
 
+### SofaRun no HD Nextor
+
+O SofaRun é instalado em `A:\SOFARUN`. No prompt do Nextor, execute `SR` ou
+`A:\SOFARUN\SR.COM`; para pular a tela de apresentação, use `SR /S`.
+Os diretórios `A:\SAVES`, `A:\TMP` e `A:\SETTINGS` são criados na primeira
+partição para os arquivos de salvamento, temporários e configurações.
+
+O instalador converte os textos `.INI` e `.TXT` do SofaRun para quebras de
+linha DOS (`CRLF`), preservando os binários e as configurações já existentes.
+O launcher verifica e corrige HDDs existentes automaticamente; também é possível
+reparar manualmente, com o emulador encerrado e o pacote `mtools` instalado:
+
+```bash
+python3 src/create-nextor-hdd.py --install-sofarun ~/MSX/media/msxair-hdd.dsk
+```
+
+Se houver alterações, o comando cria um backup `msxair-hdd.dsk.backup.*` no
+mesmo diretório antes de substituir o HDD. Não é necessário recriar o disco.
+Para HDDs de outros locais, informe o caminho completo da imagem no comando.
+
 ## 3. Importar arquivos para o HDD
 
 O importador é executado **no host**, sem recompilar ou reconstruir a imagem

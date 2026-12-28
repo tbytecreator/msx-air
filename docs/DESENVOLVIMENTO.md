@@ -105,6 +105,7 @@ ECHO Erro na inicialização!
 | `create-hdd-image.sh` | Cria/recria a imagem de disco completa |
 | `download-nextor-latest.sh` | Baixa versão mais recente do Nextor |
 | `download-hdd-software.sh` | Baixa ferramentas para o HD |
+| `create-nextor-hdd.py --install-sofarun <imagem>` | Repara a instalação do SofaRun em HDD existente |
 | `setup-unapi.sh` | Configura ambiente UNAPI/WiFi |
 
 ## Troubleshooting

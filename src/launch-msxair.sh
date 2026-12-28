@@ -160,6 +160,11 @@ setup_sunrise_ide() {
     fi
   else
     echo "[INFO] Imagem de disco ja existe: ${hdd_image}"
+    if [[ -f "${SCRIPT_DIR}/create-nextor-hdd.py" ]]; then
+      if ! python3 "${SCRIPT_DIR}/create-nextor-hdd.py" --install-sofarun "${hdd_image}" --locked; then
+        echo "[WARN] Nao foi possivel reparar SofaRun no HDD existente; execute: python3 ${SCRIPT_DIR}/create-nextor-hdd.py --install-sofarun ${hdd_image}" >&2
+      fi
+    fi
   fi
 }
 
