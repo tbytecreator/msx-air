@@ -22,7 +22,7 @@ home="$test_dir/home"
 project="$test_dir/project"
 mkdir -p "$home/MSX/media" "$home/.openMSX/share/systemroms/machines" "$project"
 cp "$repo/src/launch-msxair.sh" "$repo/src/msxair.conf" "$repo/src/init-fullscreen.tcl" \
-  "$repo/src/nextor-ide.xml" "$project/"
+  "$repo/src/nextor-ide.xml" "$repo/src/msxair-flash8mb.xml" "$project/"
 ln -s "$repo/src/systemroms" "$project/systemroms"
 cp -a "$repo/src/systemroms/machines/panasonic" "$home/.openMSX/share/systemroms/machines/"
 cp "$repo/src/systemroms/extensions/Nextor-2.1.4.SunriseIDE.blueMSX.rom" "$home/.openMSX/share/systemroms/"

@@ -107,9 +107,26 @@ Para HDDs de outros locais, informe o caminho completo da imagem no comando.
 Alguns jogos tentam escrever sobre o próprio código como proteção contra cópia
 (ex.: King's Valley). Se o SofaRun os carregar em RAM, o jogo trava e parece que
 o teclado parou. Por isso `EXTENSIONS` inclui o cartucho flash
-`MegaFlashROM_SCC`, que o SofaRun escolhe automaticamente, e o `slotexpander`,
-necessário para acomodá-lo junto com o HD e a rede. Ao usar um flash, o SofaROM
-mostra `Device: MegaFlashROM SCC` antes de iniciar a ROM.
+`msxair-flash8mb`, que o SofaRun escolhe automaticamente. Ao usá-lo, o SofaROM
+mostra `Device: MegaFlashROM SCC+ SD` antes de iniciar a ROM.
+
+#### Cartucho flash de 8 MB (ROMs de até 4 MB)
+
+`msxair-flash8mb` é um MegaFlashROM SCC+ SD definido em
+`src/msxair-flash8mb.xml`, com a flash em branco: não precisa do firmware do
+fabricante, e por isso o menu e o acesso a cartões SD do cartucho real não
+estão disponíveis. O launcher o insere no slot externo B (`-extb`), pois ele
+não funciona dentro do `slotexpander`. Mantenha o `slotexpander` antes dele na
+lista: o expansor ocupa o slot A com o HD e a rede.
+
+ROMs maiores que 2 MB precisam do mapper ASCII16. Se o SofaRun não o detectar,
+informe-o no Nextor: `A:\SOFARUN\SROM.COM /R1 JOGO.ROM`.
+
+#### Jogos para GFX9000 (V9990)
+
+Jogos para V9990 desenham na saída da extensão `gfx9000`, e a tela do MSX fica
+preta. Abra o console do openMSX com F10 e digite
+`set videosource GFX9000`; para voltar, `set videosource MSX`.
 
 O SofaROM anota em `A:\SETTINGS\SROM.FLH` o que já gravou no flash. O launcher
 apaga esse arquivo a cada início, para que a ROM seja regravada mesmo que o

@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<!DOCTYPE msxconfig SYSTEM 'msxconfig2.dtd'>
+<msxconfig>
+  <info>
+    <name>MSX Air Flash 8MB</name>
+    <manufacturer>Manuel Pazos</manufacturer>
+    <code/>
+    <release_year>2013</release_year>
+    <description>MegaFlashROM SCC+ SD (8MB) com a flash em branco, sem o firmware do fabricante.</description>
+    <type>Flash cartridge</type>
+  </info>
+  <devices>
+    <primary slot="any">
+      <secondary slot="any">
+        <MegaFlashRomSCCPlusSD id="MegaFlashRom SCC+ SD">
+          <mem base="0x0000" size="0x10000"/>
+          <sound>
+            <volume>9000</volume>
+          </sound>
+          <!-- Sem firmware: o SofaROM grava aqui a ROM escolhida. -->
+          <rom/>
+          <sdcard1>
+            <filename>SDcard1.sdc</filename>
+            <size>8</size>
+          </sdcard1>
+          <sdcard2>
+            <filename>SDcard2.sdc</filename>
+            <size>8</size>
+          </sdcard2>
+          <sramname>msxair-flash8mb.sram</sramname>
+          <hasmemorymapper>false</hasmemorymapper>
+        </MegaFlashRomSCCPlusSD>
+      </secondary>
+    </primary>
+  </devices>
+</msxconfig>

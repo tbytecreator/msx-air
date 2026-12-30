@@ -213,18 +213,20 @@ PYEOF
   echo "[INFO] Floppy vazio criado: ${EMPTY_FLOPPY}"
 fi
 
+# Instala as extensoes do projeto no diretorio de usuario do openMSX
+mkdir -p "${HOME}/.openMSX/share/extensions"
+for ext_xml in nextor-ide.xml msxair-flash8mb.xml; do
+  if [[ -f "${SCRIPT_DIR}/${ext_xml}" ]]; then
+    cp -f "${SCRIPT_DIR}/${ext_xml}" "${HOME}/.openMSX/share/extensions/${ext_xml}"
+  fi
+done
+
 # Prepara o script Tcl: para Flatpak, copia para local acessivel
 TCL_SCRIPT="${SCRIPT_DIR}/init-fullscreen.tcl"
 
 if [[ "${OPENMSX_CMD}" == *"flatpak"* ]]; then
   FLATPAK_DATA_DIR="${HOME}/.var/app/org.openmsx.openMSX/data"
   mkdir -p "${FLATPAK_DATA_DIR}"
-
-  # Garante que nextor-ide.xml esta no diretorio de extensoes do usuario do Flatpak
-  if [[ -f "${SCRIPT_DIR}/nextor-ide.xml" ]]; then
-    mkdir -p "${HOME}/.openMSX/share/extensions"
-    cp -f "${SCRIPT_DIR}/nextor-ide.xml" "${HOME}/.openMSX/share/extensions/nextor-ide.xml"
-  fi
 
   if [[ -f "${TCL_SCRIPT}" ]]; then
     cp -f "${TCL_SCRIPT}" "${FLATPAK_DATA_DIR}/init-fullscreen.tcl"
@@ -262,7 +264,12 @@ fi
 args+=( -machine "${MACHINE}" )
 
 for ext in "${EXTENSIONS[@]}"; do
-  args+=( -ext "${ext}" )
+  # Os subslots proprios do flash 8MB exigem um slot primario (slot B).
+  if [[ "${ext}" == "msxair-flash8mb" ]]; then
+    args+=( -extb "${ext}" )
+  else
+    args+=( -ext "${ext}" )
+  fi
 done
 
 # Adiciona disco rígido IDE se extensao estiver ativa

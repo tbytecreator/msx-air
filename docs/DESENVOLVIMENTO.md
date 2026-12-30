@@ -152,7 +152,7 @@ Editar `src/msxair.conf` para configurações persistentes:
 MACHINE="Panasonic_FS-A1GT"
 
 # Extensões
-EXTENSIONS=("slotexpander" "nextor-ide" "smxwifi" "MegaFlashROM_SCC")
+EXTENSIONS=("slotexpander" "nextor-ide" "smxwifi" "msxair-flash8mb" "gfx9000")
 
 # Caminho de mídia
 MEDIA_DIR="${HOME}/MSX/media"
