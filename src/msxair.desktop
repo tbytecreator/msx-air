@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=MSX Air
+Comment=Lançador do projeto MSX Air
+Exec=/home/tbytecreator/Dev/tbc/msx-air/src/launch-msxair.sh
+Icon=/home/tbytecreator/Dev/tbc/msx-air/src/icon-msxair.png
+Terminal=false
+Categories=Utility;
