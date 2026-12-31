@@ -23,6 +23,7 @@ Esta base cobre:
 - Instalacao opcional da extensao GNOME "No Overview at startup" (melhora UX)
 - Verificacao automatizada de dependencias do host (SDL2, ALSA, OpenGL)
 - Setup unificado via `msxair-setup.sh` que executa todos os passos em ordem
+- Icone do MSX Air no lancador de aplicativos do GNOME (`setup-desktop.sh`)
 - Configuracao de Internet WiFi via UNAPI (Oduvaldo/Konamiman) com `setup-unapi.sh`
 
 **Disco rigido virtual (Sunrise IDE + Nextor):**

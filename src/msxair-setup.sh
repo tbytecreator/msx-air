@@ -25,6 +25,7 @@ declare -a SETUP_SCRIPTS=(
   "download-nextor-latest.sh"
   "copy-systemroms.sh"
   "setup-autostart.sh"
+  "setup-desktop.sh"
 )
 
 log "======================================"

@@ -19,8 +19,8 @@ sudo ./src/install-host-deps.sh
 ./src/msxair-setup.sh
 ```
 
-O setup prepara o openMSX, as ROMs e o início automático, tenta atualizar os
-arquivos Nextor, reconstrói a imagem Docker se o Docker estiver disponível e
+O setup prepara o openMSX, as ROMs e o início automático, adiciona o ícone do
+MSX Air ao lançador do GNOME, tenta atualizar os arquivos Nextor, reconstrói a imagem Docker se o Docker estiver disponível e
 inicia o emulador. Alguns passos podem exigir rede ou privilégios administrativos.
 Para mais detalhes, consulte [Uso rápido](USO-RAPIDO.md).
 

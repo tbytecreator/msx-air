@@ -38,14 +38,19 @@ chmod +x src/*.sh dockerrun.sh
 ./src/msxair-setup.sh
 ```
 
-Este script executa os 6 passos abaixo em sequencia:
+Este script executa os 7 passos abaixo em sequencia:
 
 1. `openmsx-install.sh` — Instala OpenMSX nativo ou Flatpak
 2. `nooverview-install.sh` — Instala extensao GNOME (opcional, pula se nao-GNOME)
 3. `download-nextor-latest.sh` — Baixa arquivos Nextor 2.1.4 do GitHub (opcional, pula se sem internet)
 4. `copy-systemroms.sh` — Copia system ROMs (incluindo ROM Nextor 2.1.4) para o local correto
 5. `setup-autostart.sh` — Configura autostart no systemd (opcional)
-6. `launch-msxair.sh` — Inicia o emulador (cria HDD se necessario)
+6. `setup-desktop.sh` — Adiciona o icone do MSX Air ao lancador de aplicativos do GNOME
+7. `launch-msxair.sh` — Inicia o emulador (cria HDD se necessario)
+
+Para instalar somente o icone, execute `./src/setup-desktop.sh` (sem `sudo`). O atalho
+e gravado em `~/.local/share/applications/msxair.desktop` com os caminhos do projeto;
+execute-o novamente se mover a pasta.
 
 ### Opcao B: Setup manual (passo a passo)
 

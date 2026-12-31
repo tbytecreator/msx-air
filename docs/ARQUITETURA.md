@@ -32,6 +32,9 @@
 │   ├── msxair.conf
 │   ├── msxair-setup.sh
 │   ├── setup-autostart.sh
+│   ├── setup-desktop.sh
+│   ├── msxair.desktop
+│   ├── icon-msxair.png
 │   ├── nextor-boot-files/
 │   │   ├── NEXTOR.SYS      (v2.1.3, atualizado por download-nextor-latest.sh)
 │   │   ├── COMMAND2.COM
@@ -60,7 +63,7 @@
 
 - `src/msxair-setup.sh` ⭐
   - **Novo**: Script de setup unificado que executa todos os passos em ordem
-  - Executa em sequência: `openmsx-install.sh` → `nooverview-install.sh` → `download-nextor-latest.sh` → `copy-systemroms.sh` → `setup-autostart.sh`
+  - Executa em sequência: `openmsx-install.sh` → `nooverview-install.sh` → `download-nextor-latest.sh` → `copy-systemroms.sh` → `setup-autostart.sh` → `setup-desktop.sh`
   - `download-nextor-latest.sh` é tratado como passo opcional (falha de rede nao aborta o setup)
   - Apos os scripts de setup, reconstroi automaticamente a imagem Docker se `docker` estiver disponivel
   - Ao final, chama `launch-msxair.sh` para iniciar o emulador
@@ -164,6 +167,10 @@
 - `src/setup-autostart.sh`
   - Cria service de usuario no systemd para iniciar no login
   - Nao falha em containers sem systemd --user
+
+- `src/setup-desktop.sh`
+  - Instala o atalho em `~/.local/share/applications/msxair.desktop` (icone no lancador do GNOME)
+  - Usa `src/msxair.desktop` como modelo, preenchendo `Exec` e `Icon` com os caminhos do projeto
 
 - `docker/Dockerfile`
   - Imagem baseada em `debian:bookworm`
